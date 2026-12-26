@@ -8,7 +8,7 @@ An exploratory data analysis (EDA) of 20,000 network security events, built in P
 - Answered 42 analysis questions with pandas, from basic counts to time, location and device patterns.
 - Visualised the data with countplots, **pie charts**, histograms, **boxplots**, heatmaps and a pairplot.
 - Tested relationships with chi-square, ANOVA, t-tests and a Kolmogorov-Smirnov test.
-- Found that no variable explains any other, and showed why the dataset looks synthetic.
+- Found no meaningful relationships among the variable pairs tested, and showed why the dataset looks synthetic.
 
 ## Dataset
 
@@ -16,7 +16,7 @@ An exploratory data analysis (EDA) of 20,000 network security events, built in P
 - **Size:** 20,000 rows and 25 columns, from Jan 2020 to 11 Oct 2023
 - **Contents:** timestamp, IP addresses, ports, protocol, packet length, traffic type, anomaly score, attack type, severity, action taken, detection signals (malware indicators, alerts, firewall logs, IDS/IPS alerts), device and location
 - **Source:** [Cyber Security Attacks by teamincribo on Kaggle](https://www.kaggle.com/datasets/teamincribo/cyber-security-attacks)
-- **Licence:** check the licence on the Kaggle page before sharing the CSV. If it does not allow redistribution, keep the file out of this repository and ask readers to download it from Kaggle.
+- **Licence:** see the Kaggle page.
 
 ## Project workflow
 
@@ -44,9 +44,9 @@ An exploratory data analysis (EDA) of 20,000 network security events, built in P
 
 - **Everything is evenly split.** Attack type, severity, action, protocol, traffic type and network segment are each about one third, and two-category columns are about one half.
 - **The response ignores severity.** 33.2% of High-severity events were Ignored, the same share as Low-severity events. Only 33.9% of all events were Blocked.
-- **The security tools act independently.** Malware indicators, alerts, firewall logs and IDS/IPS alerts each fire in about half of events, regardless of each other, the anomaly score or the response.
-- **Anomaly score and packet length are unrelated to anything.** The boxplots show the same median, spread and range for every attack type, severity, action, protocol and segment, and there are no outliers.
-- **No statistical relationship survives testing.** None of the 8 chi-square tests or 5 ANOVA tests is significant, and numeric correlations are all close to 0.
+- **The security tools agree no more than chance.** Malware indicators, alerts, firewall logs and IDS/IPS alerts each fire in about half of events.
+- **Anomaly score and packet length show no meaningful differences across groups.** The boxplots show almost the same median, spread and range for every attack type, severity, action, protocol and segment, and there are no outliers.
+- **No strong statistical relationship found.** None of the 8 chi-square tests or 5 ANOVA tests is significant, and numeric correlations are all close to 0.
 - **The data appears synthetic.** Values are evenly spread, the payload text is placeholder text, and many city and state pairs are impossible (for example, Mumbai under 25 different states).
 
 ## What I learned
